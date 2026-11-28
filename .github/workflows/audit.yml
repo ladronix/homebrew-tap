@@ -1,0 +1,33 @@
+name: Audit
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    name: Cask style and audit
+    runs-on: macos-26
+    timeout-minutes: 20
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_INSTALL_FROM_API: ""
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Tap this checkout
+        run: |
+          brew --version
+          brew tap ladronix/tap "$GITHUB_WORKSPACE"
+          brew trust ladronix/tap 2>/dev/null || true
+      - name: Style
+        run: brew style --cask ladronix/tap/jarvis-simple
+      - name: Audit
+        run: brew audit --cask --strict --online ladronix/tap/jarvis-simple
+      - name: Download matches sha256
+        run: brew fetch --cask ladronix/tap/jarvis-simple

@@ -1,6 +1,6 @@
 cask "jarvis-simple" do
-  version "0.1.0"
-  sha256 "a90ff979085ac976aa5e06a7f8f47eb1f6c0e3513b194ba8973d62ea38e6ba51"
+  version "0.1.1"
+  sha256 "effce80a22fb0588b35ca56ab8bd29035d701a9aab6399caac022badb8176488"
 
   url "https://github.com/ladronix/jarvis-simple/releases/download/v#{version}/JarvisSimple-#{version}-arm64.dmg"
   name "Jarvis Simple"
